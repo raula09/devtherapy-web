@@ -19,9 +19,9 @@ const PlatformLinks = () => {
 
         <div className="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
           {/* YouTube button (matches visual sample) */}
-          <Button variant="ghost" size="lg" className="hover-lift h-14 w-full rounded-lg border-youtube hover-glow-youtube bg-[#0b0b0b] text-white px-3" asChild>
+          <Button variant="ghost" size="lg" className="group hover-lift h-14 w-full rounded-lg border-youtube hover-glow-youtube bg-[#0b0b0b] text-white px-3" asChild>
             <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
-              <Youtube className="h-6 w-6 text-youtube" />
+              <Youtube className="h-6 w-6 text-white transition-colors duration-200" />
               <span className="text-sm font-medium">YouTube</span>
             </a>
           </Button>
@@ -31,11 +31,11 @@ const PlatformLinks = () => {
               key={platform.name}
               variant="ghost"
               size="lg"
-              className={`hover-lift h-14 w-full rounded-lg bg-[#0b0b0b] text-white px-3 ${platform.borderClass ?? 'border-white/5'} ${platform.hoverClass ?? ''}`}
+              className={`group hover-lift h-14 w-full rounded-lg bg-[#0b0b0b] text-white px-3 ${platform.borderClass ?? 'border-white/5'} ${platform.hoverClass ?? ''}`}
               asChild
             >
               <a href={platform.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
-                <platform.Icon className={`h-6 w-6 ${platform.textClass ?? 'text-white'}`} />
+                <platform.Icon className={`h-6 w-6 text-white transition-colors duration-200`} />
                 <span className="text-sm font-medium">{platform.name}</span>
               </a>
             </Button>
